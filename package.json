@@ -21,13 +21,14 @@
     "express": "^4.18.2",
     "file-saver": "^2.0.5",
     "jszip": "^3.10.1",
-    "lucide-react": "^0.294.0",
+    "lucide-react": "^0.469.0",
     "morgan": "^1.10.0",
     "puppeteer": "^24.34.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.11.0",
-    "sharp": "^0.33.0"
+    "sharp": "^0.33.0",
+    "upscaler": "^1.0.0-beta.19"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
