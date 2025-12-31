@@ -1006,6 +1006,51 @@ const Tools = () => {
                                 )}
                             </div>
                         )}
+
+                        {(processedImage || captionResult || metadata) && (
+                            <div className="result-actions" style={{ marginTop: '30px', textAlign: 'center' }}>
+                                <p style={{ color: 'var(--success)', fontWeight: 'bold', fontSize: '1.2rem' }}>✨ Processed Successfully!</p>
+
+                                {processedType === 'bulk' ? (
+                                    <button onClick={() => saveAs(bulkResultBlob, "gabut_bulk_processed.zip")} className="download-btn" style={{
+                                        display: 'inline-block',
+                                        background: 'var(--text-main)',
+                                        color: 'var(--card-bg)',
+                                        padding: '15px 30px',
+                                        borderRadius: '8px',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        fontWeight: 'bold',
+                                        marginTop: '20px'
+                                    }}>
+                                        DOWNLOAD ZIP
+                                    </button>
+                                ) : (processedType !== 'text' && processedType !== 'metadata') && (
+                                    <a href={processedImage} download={
+                                        processedType === 'audio' ? `gabut_audio_${Date.now()}.mp3` :
+                                            processedType === 'video' ? `gabut_compressed_${Date.now()}.mp4` :
+                                                `gabut_result_${Date.now()}.png`
+                                    } className="download-btn" style={{
+                                        display: 'inline-block',
+                                        background: 'var(--text-main)',
+                                        color: 'var(--card-bg)',
+                                        padding: '15px 30px',
+                                        borderRadius: '8px',
+                                        textDecoration: 'none',
+                                        fontWeight: 'bold',
+                                        marginTop: '20px'
+                                    }}>
+                                        DOWNLOAD RESULT
+                                    </a>
+                                )}
+
+                                <button onClick={() => { setImage(null); setProcessedImage(null); setZipFile(null); setCaptionResult(''); setVideoFile(null); setBulkResultBlob(null); setMetadata(null); setProgress(0); }} style={{
+                                    display: 'block', margin: '20px auto', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', textDecoration: 'underline'
+                                }}>
+                                    Process Another
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
