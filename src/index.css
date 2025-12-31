@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* --- THEME: DEFAULT (Light/Retro/Brutalist) --- */
+  --bg-color: #e0f2fe;
+  --bg-pattern-a: #ffffff;
+  --bg-pattern-b: #cbd5e1;
+
+  --card-bg: #ffffff;
+  --text-main: #000000;
+  --text-inv: #ffffff;
+  --text-muted: #475569;
+
+  --border-color: #000000;
+  --shadow-color: #000000;
+
+  --primary: #8b5cf6;
+  /* Violet */
+  --secondary: #f43f5e;
+  /* Pink */
+  --accent: #facc15;
+  /* Yellow */
+  --success: #22c55e;
+  /* Green */
+
+  --border-width: 3px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  --shadow-hard: 6px 6px 0px 0px var(--shadow-color);
+  --shadow-hover: 9px 9px 0px 0px var(--shadow-color);
+
+  --font-main: 'Public Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --- THEME: DARK (High Contrast) --- */
+[data-theme='dark'] {
+  --bg-color: #050505;
+  /* Pure Black-ish */
+  --bg-pattern-a: #000000;
+  --bg-pattern-b: #111111;
+
+  --card-bg: #1c1c1c;
+  /* Dark Grey for cards to separate from BG */
+  --text-main: #ffffff;
+  --text-inv: #000000;
+  --text-muted: #a3a3a3;
+
+  --border-color: #404040;
+  /* Visible dark grey border */
+  --shadow-color: #000000;
+
+  --primary: #a78bfa;
+  /* Light Purple */
+  --secondary: #fb7185;
+  --accent: #fde047;
+  /* Bright Yellow */
+
+  --border-width: 2px;
+  /* Slightly thinner than brutalist */
+
+  --shadow-hard: 4px 4px 0px 0px #333;
+  /* Dark Grey Shadow */
+  --shadow-hover: 6px 6px 0px 0px var(--primary);
+  /* Colored shadow on hover */
+}
+
+/* --- THEME: SOFT (Professional/Clean) --- */
+[data-theme='soft'] {
+  --bg-color: #f1f5f9;
+  /* Slate 100 - Distinct from white cards */
+  --bg-pattern-a: transparent;
+  --bg-pattern-b: transparent;
+
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  /* Slate 900 - Very dark */
+  --text-inv: #ffffff;
+  --text-muted: #64748b;
+
+  --border-color: #cbd5e1;
+  /* Slate 300 - Visible border */
+  --shadow-color: #94a3b8;
+
+  --primary: #2563eb;
+  /* Royal Blue */
+  --secondary: #475569;
+  --accent: #0ea5e9;
+
+  --border-width: 1px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Deeper shadows for better float effect */
+  --shadow-hard: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+
+body {
+  background-color: var(--bg-color);
+  background-image: radial-gradient(var(--bg-pattern-b) 20%, transparent 20%);
+  background-size: 20px 20px;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  margin: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+[data-theme='soft'] body {
+  background-image: none;
+}
+
+/* Global Animations */
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.5) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- COMPONENTS --- */
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hard);
+  transition: all 0.2s;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--text-inv);
+}
+
+.btn-secondary {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Inputs */
+input[type="text"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.05);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+  outline: none;
+}
+
+[data-theme='soft'] input {
+  box-shadow: none;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hard);
+}
+
+/* Cards (Base) */
+.glass-panel {
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-hard);
+  color: var(--text-main);
+}
